@@ -1,0 +1,14 @@
+# Example crontab entries for monitoring scripts.
+# Install with: crontab monitoring-crontab  (adjust paths first)
+
+# Disk usage check every 30 minutes
+*/30 * * * * /opt/homelab-ops/monitoring/disk-usage-alert.sh 85 >> /var/log/homelab-ops/disk-check.log 2>&1
+
+# Service/port checks every 5 minutes
+*/5 * * * * /opt/homelab-ops/monitoring/service-uptime-check.py >> /var/log/homelab-ops/uptime-check.log 2>&1
+
+# Cert expiry check once a day at 6am
+0 6 * * * /opt/homelab-ops/monitoring/cert-expiry-check.sh -f /opt/homelab-ops/inventory/domains.txt 14 >> /var/log/homelab-ops/cert-check.log 2>&1
+
+# Log anomaly scan every hour
+0 * * * * /opt/homelab-ops/monitoring/log-anomaly-scan.py /var/log/syslog >> /var/log/homelab-ops/log-scan.log 2>&1
